@@ -4,7 +4,8 @@ rem Baixa o instalar.ps1 da ultima release de github.com/sevinicius/instalador e
 rem acesso (ENGA1...) que voce recebeu: sem um codigo valido, nenhum pacote e baixado e nada e instalado.
 chcp 65001 >nul
 title Instalando o DelegaAi + Engrama
-set "ENGRAMA_INSTALADOR_ARQ=%TEMP%instalar-delegaai-%RANDOM%%RANDOM%.ps1"
+rem A variavel TEMP vem sem a barra no fim (e, com acento ou espaco no nome do usuario, em nome curto 8.3, que o .NET entende).
+set "ENGRAMA_INSTALADOR_ARQ=%TEMP%\instalar-delegaai-%RANDOM%%RANDOM%.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/sevinicius/instalador/releases/latest/download/instalar.ps1' -OutFile $env:ENGRAMA_INSTALADOR_ARQ"
 if errorlevel 1 (
   echo.
